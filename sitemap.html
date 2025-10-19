@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap - DAHLARE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        /* General Styles */
+        :root {
+            --color-white: #ffffff;
+            --color-primary: #F59E0B; /* Amber color for highlights */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            padding: 1rem;
+            min-height: 100vh;
+            background-image: url('Copilot_20251003_212342.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Keeps background from scrolling */
+            color: var(--color-white);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo h1 {
+          
+            font-size: 1.8rem;
+            color: var(--color-white);
+        }
+
+        .logo span {
+            color: var(--color-primary);
+        }
+        
+        /* Replaced button with a styled link for accessibility */
+        .home-button {
+            background-color: var(--color-primary);
+            color: #111;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+        }
+
+        .home-button :hover {
+            color: black;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 5rem auto; /* Reduced top/bottom margin for better balance */
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 8px;
+            border: 1px solid grey;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .container > h1 { /* Targeting only the main Sitemap h1 */
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Grid Layout for Content */
+        .container-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* Three equal columns */
+            gap: 2rem;
+        }
+
+        .container-content {
+            text-align: center;
+        }
+
+        .container-content h1 {
+            font-size: 1.5rem; /* Slightly smaller heading */
+            color: var(--color-primary);
+            margin-bottom: 1rem; /* Better spacing */
+            border: none;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-white);
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.2s;
+        }
+        a::before{
+            content: '';
+            height: 1px;
+            background-color: #F59E0B;
+            width: 0%;
+            bottom: 0;
+            position: absolute;
+            transition: .3s;
+        }
+a:hover::before{
+            color: var(--color-primary);
+            width: 100%;
+       
+        }
+        a:hover{
+            color: #F59E0B;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .container-grid {
+                grid-template-columns: 1fr; /* Switch to a single column */
+                gap: 2.5rem; /* Increase gap for vertical stacking */
+            }
+
+            .container {
+                margin: 3rem 1rem; /* Adjust margin for smaller screens */
+                padding: 1rem;
+            }
+
+            header {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><h1>DAH<span>LARE/></span></h1></div>
+        <a href="index.html" class="home-button">Go To Home</a>
+    </header>
+
+    <div class="container">
+        <h1>Sitemap</h1>
+        <p>Use the links below to navigate our website.</p>
+        <div class="container-grid">
+            <div class="container-content">
+                <h1>HOME</h1>
+                <ul>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#portfolio">Portfolio</a></li>
+                    <li><a href="index.html#pricing">Pricing</a></li>
+                    <li><a href="index.html#testimonials">Testimonials</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="container-content">
+                <h1>SUPPORT</h1>
+                <ul>
+               <li><a href="terms.html#tos">Terms of Service</a></li>
+                <li><a href="terms.html#privacy">Privacy Policy</a></li>
+                <li><a href="terms.html#cookie">Cookie Policy</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+                </ul>
+            </div>
+            <div class="container-content">
+                <h1>COMPANY</h1>
+                <ul>
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/blog.html">Blog</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

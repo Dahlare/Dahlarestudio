@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - DAHLARE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <header>
+        <div class="logo"><h1>DAH<span>LARE/></span></h1></div>
+        <button type="button" id="menu-icon" onclick="document.location='index.html'">Go To Home</button>
+    </header>
+       <section class="blog" id="blog">
+        <div class="header-img">
+            <h1 class="heading blog">Contact <span>Us</span></h1>
+        </div> 
+       </section>
+       <section id="contact" class="contact" style="margin-top: -6rem; background: none;">
+    
+    <div class="contact-container">
+             <div class="contact-box">
+             
+            <h2>Let's Work Together</h2>
+            <p class="desc">Want to launch a new project? Let’s connect and turn your ideas into reality with creativity, precision, and passion—bringing your vision to life.</p>
+       <div class="contact-detail">
+        <i class='bx bxs-phone'></i>
+        <div class="detail">
+            <p>Phone</p>
+            <p>(+234) 708 3403 674</p>
+        </div>
+       </div>
+        <div class="contact-detail">
+            <i class='bx bxs-envelope'></i>
+        <div class="detail">
+            <p>Email</p>
+            <p><a href="mailto:dahlare11@gmail.com"></a>Dahlare11@gmail.com</p>
+        </div>
+        </div>
+            <div class="contact-detail">
+               <i class='bx bxs-map'></i>
+                <div class="detail">
+            <p>Location</p>
+            <p>Akinyemi Street, Oluyole, Ibadan 200273, Oyo</p>
+        </div>
+        </div>
+        </div>
+     
+
+        <div class="contact-box">
+            <div class="container">
+                <h2 class="heading">Send <span>Message</span></h2>
+    <form id="contact-form">
+    <div class="field-box">
+        <div class="input-box">
+            <input type="text" id="fullname" placeholder="Fullname">
+            <span class="error-msg"></span>
+        </div>
+        <div class="input-box">
+            <input type="email" id="email" class="email" placeholder="Your Email">
+            <span class="error-msg"></span>
+        </div>
+        <div class="input-box">
+    <input type="tel" id="phone" class="phone" placeholder="Phone Number">
+    <span class="error-msg"></span>
+</div>
+        <div class="input-box">
+            <input type="text" id="subject" placeholder="Email Subject">
+            <span class="error-msg"></span>
+        </div>
+    </div>
+    <div class="input-box">
+        <textarea id="message" cols="70" rows="10" placeholder="Write your message here..."></textarea>
+        <span class="error-msg"></span>
+    </div>
+
+    <button class="btn send" type="submit" id="Message-btn">SEND MESSAGE</button>
+</form>
+            </div>
+        </div>
+        </div>
+
+        <script>
+            
+       document.addEventListener('DOMContentLoaded', () => {
+        // Select the form and input fields
+        const form = document.getElementById('contact-form');
+        const fullname = document.getElementById('fullname');
+        const email = document.querySelector('.email');
+        const phone = document.querySelector('.phone');
+        const subject = document.getElementById('subject');
+        const message = document.getElementById('message');
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            resetErrors();
+            const isValid = validateForm();
+
+            if (isValid) {
+                console.log('Form is valid. Submitting...');
+                alert('Message sent successfully!');
+                // To actually submit the form, you can uncomment the next line:
+                form.submit(); 
+                form.reset();
+            } else {
+                console.log('Form has validation errors.');
+            }
+        });
+
+        function validateForm() {
+            let isValid = true;
+
+            // 1. Fullname Validation
+            if (fullname.value.trim() === '') {
+                setError(fullname, 'Full name is required.');
+                isValid = false;
+            }
+
+            // 2. Email Validation
+            if (email.value.trim() === '') {
+                setError(email, 'Email is required.');
+                isValid = false;
+            } else if (!isValidEmail(email.value)) {
+                setError(email, 'Please enter a valid email address.');
+                isValid = false;
+            }
+
+            // 3. Phone Number Validation
+            if (phone.value.trim() === '') {
+                setError(phone, 'Phone number is required.');
+                isValid = false;
+            } else if (!isValidPhone(phone.value)) {
+                setError(phone, 'Please enter a valid phone number (digits, spaces, dashes).');
+                isValid = false;
+            }
+
+           
+            if (subject.value.trim() === '') {
+                setError(subject, 'Subject is required.');
+                isValid = false;
+            }
+
+            if (message.value.trim() === '') {
+                setError(message, 'Message cannot be empty.');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+        
+        function setError(inputElement, errorMessage) {
+            const inputBox = inputElement.parentElement;
+            const errorSpan = inputBox.querySelector('.error-msg');
+            
+            if (errorSpan) {
+                errorSpan.textContent = errorMessage;
+                inputElement.classList.add('error-input');
+            } else {
+                console.error("Could not find an .error-msg span for the input:", inputElement);
+            }
+        }
+
+        function resetErrors() {
+            const errorMessages = document.querySelectorAll('.error-msg');
+            errorMessages.forEach(span => span.textContent = '');
+
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs.forEach(input => input.classList.remove('error-input'));
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function isValidPhone(phone) {
+            
+            const phoneRegex = /^[\d\s-()+]+$/;
+            return phoneRegex.test(phone);
+        }
+    });
+        </script>
+</section>
+
+<div class="map">
+    <h1 class="heading">Location <span>map</span></h1>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7913.658772238763!2d3.855673619742881!3d7.373011415358184!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x10398c573b867979%3A0xadb87115569ab8a1!2sTCN%2C%20Ayede%20Sub-Region!5e0!3m2!1sen!2sng!4v1760611947243!5m2!1sen!2sng" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+
+<footer>
+
+<div class="quick-links">
+
+    <div class="links-container">
+        <div class="link-box">
+            <h1>Dahlare <span>Studio</span></h1>
+            <p>We design and build beautiful, fast, and secure websites that drive growth for your business. From elegant portfolios to robust e-commerce platforms.
+
+</p>
+             <div class="icon-links">
+            <a href="https://www.facebook.com/profile.php?id=61579904672150&mibextid=rS40aB7S9Ucbxw6v"><i class='bx bxl-facebook'></i></a>
+            <a href="https://x.com/DahlareStudio?t=G3cWQkHH57BQDJ4aCW6iQA&s=09"><i class='bx bxl-twitter'></i></a>
+            <a href="https://www.instagram.com/dahlarestudio?igsh=NHlzbDFhMTRxOWZx"><i class='bx bxl-instagram'></i></a>
+            <a href="https://www.linkedin.com/in/fagbayi-taiwo-4aa5a0384?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class='bx bxl-linkedin'></i></a>
+         
+          </div>
+        </div>
+       
+        <div class="link-box">
+            <h2>QUICK LINKS</h2>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="link-box">
+            <h2>SUPPORT</h2>
+            <ul>
+                <li><a href="terms.html#tos">Terms of Service</a></li>
+                <li><a href="terms.html#privacy">Privacy Policy</a></li>
+                <li><a href="terms.html#cookie">Cookie Policy</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+
+        </div>
+        <div class="link-box">
+            <h2>COMPANY</h2>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+        </div>
+    </div>
+    </div>
+
+    <div class="newsletter">
+        <div class="newsletter-text">
+    <h3 class="">Subscribe to our <span>Newsletter</span></h3>
+    <p>Join our newsletter to Stay updated with the latest news and special offers!</p>
+    </div>
+<form class="newsletter-form" id="newsletterForm">
+        <h3>Subscribe to our Newsletter</h3>
+        <div class="newsletter-input">
+            <input type="email" id="emailInput" placeholder="Enter your email" required>
+            <button type="submit" id="subscribeBtn">Subscribe</button>
+        </div>
+        <span id="errorMessage" class="error-message"></span>
+    </form>
+
+    <div class="popup-overlay" id="successPopup">
+        <div class="popup-content">
+            <span class="close-btn" id="closePopupBtn">&times;</span>
+            <h2>Success!<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgba(255, 255, 255, 1);transform: ;msFilter:;"><path d="M20 8h-5.612l1.123-3.367c.202-.608.1-1.282-.275-1.802S14.253 2 13.612 2H12c-.297 0-.578.132-.769.36L6.531 8H4c-1.103 0-2 .897-2 2v9c0 1.103.897 2 2 2h13.307a2.01 2.01 0 0 0 1.873-1.298l2.757-7.351A1 1 0 0 0 22 12v-2c0-1.103-.897-2-2-2zM4 10h2v9H4v-9zm16 1.819L17.307 19H8V9.362L12.468 4h1.146l-1.562 4.683A.998.998 0 0 0 13 10h7v1.819z"></path></svg></h2>
+            <p>Thank you for subscribing to our newsletter.</p>
+        </div>
+    </div>
+    </div>
+    <div class="copy-right">
+    <p>&copy; 2025 Dahlare Studio. All rights reserved.</p>
+    
+    </div>
+
+</footer>
+
+<script>
+       document.addEventListener('DOMContentLoaded', function() {
+    // Get all the necessary elements from the DOM
+    const newsletterForm = document.getElementById('newsletterForm');
+    const emailInput = document.getElementById('emailInput');
+    const errorMessage = document.getElementById('errorMessage');
+    const successPopup = document.getElementById('successPopup');
+    const closePopupBtn = document.getElementById('closePopupBtn');
+
+    // Regular expression for basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Listen for the form submission event
+    newsletterForm.addEventListener('submit', function(event) {
+        // Prevent the form from actually submitting and reloading the page
+        event.preventDefault(); 
+
+        const email = emailInput.value.trim(); // Get the email and remove whitespace
+
+        // Validate the email
+        if (email === '') {
+            errorMessage.textContent = 'Email address is required.';
+        } else if (!emailRegex.test(email)) {
+            errorMessage.textContent = 'Please enter a valid email address.';
+        } else {
+            // If validation is successful
+            errorMessage.textContent = ''; // Clear any previous error messages
+            
+            // Show the success pop-up
+            successPopup.style.display = 'flex';
+
+            // Clear the input field
+            newsletterForm.reset();
+        }
+    });
+
+    // Function to close the pop-up
+    function closePopup() {
+        successPopup.style.display = 'none';
+    }
+
+    // Close the pop-up when the close button is clicked
+    closePopupBtn.addEventListener('click', closePopup);
+
+    // Close the pop-up when clicking on the overlay (outside the content)
+    successPopup.addEventListener('click', function(event) {
+        if (event.target === successPopup) {
+            closePopup();
+        }
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAHLARESTUDIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <header>
+        <div class="logo"><h1>DAH<span>LARE/></span></h1></div>
+  
+
+        <nav>
+            <ul>
+                <li> <a href="#home" class="active"><h3>Home</h3></a></li >
+                <li> <a href="#services"><h3>Services</h3></a></li >
+                <li> <a href="#portfolio"><h3>Portfolio</h3></a></li >
+                <li> <a href="#pricing"><h3>Pricing</h3></a></li >
+                <li> <a href="#testimonials"><h3>Testimonials</h3></a></li >
+                <li> <a href="#faq"><h3>FAQ</h3></a></li >
+                <li> <a href="#contact"><h3>Contact</h3></a></li >
+            </ul>
+        </nav>
+    </header>
+    
+<section class="hero" id="home">
+        <div class="hero-content">
+                <!-- <h2 class="futuristic-title">Welcome to DAHLARE studio</h2> -->
+                <h1 class="futuristic-subtitle">WEB <span>DESIGN</span> AND <span>DEVELOPMENT</span> SERIVICE</h1>
+                <p class="animated-text">Empowering your digital journey with cutting-edge creativity and technology.</p>
+                <button class="add-note-btn" onclick="openNoteDialog()">Get Started</button>
+        </div>
+
+        <div class="hero-image">
+            <img src="Copilot_20251003_194411-removebg-preview.png" alt="Hero Image">
+        </div>
+
+        
+       
+        <dialog id="requestDialog">
+            <div class="dialog-content">
+            <div class="dialog-header">
+                <h1>Website Development Request Form</h1>
+                <i class='bx bx-x close-btn' onclick="closeNoteDialog()"></i>
+            </div>
+             <form id="websiteRequestForm" onsubmit="return validateForm(event)">
+        <div class="form-group">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+            
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input type="text" id="phone" name="phone">
+        </div>
+        <div class="form-group">
+            <label for="projectType">Project Type</label>
+            <select id="projectType" name="projectType" required>
+                <option value="">Select a project type</option>
+                <option value="personal">Personal Website</option>
+                <option value="business">Business Website</option>
+                <option value="ecommerce">E-commerce Website</option>
+                <option value="portfolio">Portfolio Website</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="features">Required Features (select all that apply)</label>
+            <div class="check-box-input">
+            <input type="checkbox" name="features" value="responsive"> Responsive Design<br>
+            <input type="checkbox" name="features" value="ecommerce"> E-commerce Functionality<br>
+            <input type="checkbox" name="features" value="blog"> Blog Section<br>
+            <input type="checkbox" name="features" value="contact"> Contact Form<br>
+            <input type="checkbox" name="features" value="seo"> SEO Optimization<br>
+            <input type="checkbox" name="features" value="other"> Other
+        </div>
+        </div>
+        <div class="form-group">
+            <label for="budget">Budget Range *</label>
+            <select id="budget" name="budget" required>
+                <option value="" >Select a budget range</option>
+                <option value="500-1000">₦50,000 - ₦100,000 </option>
+                <option value="1000-3000">₦100,000  - ₦200,000</option>
+                <option value="3000-5000">₦350,000  - ₦500,000 </option>
+                <option value="5000+">₦550,000 +</option>
+            </select>
+            <span class="error" id="budgetError">Please select a budget range.</span>
+        </div>
+        <div class="form-group">
+            <label for="timeline">Desired Timeline *</label>
+            <select id="timeline" name="timeline" required>
+                <option value="">Select a timeline</option>
+                <option value="1-2">1-2 Months</option>
+                <option value="2-4">2-4 Months</option>
+                <option value="4-6">4-6 Months</option>
+                <option value="6+">6+ Months</option>
+            </select>
+            <span class="error" id="timelineError">Please select a timeline.</span>
+        </div>
+        <div class="form-group">
+            <label for="details">Additional Details</label>
+            <textarea id="details" name="details" rows="10" placeholder="Describe your project, goals, or any specific requirements..." required></textarea>
+        </div>
+        <button class="btn sbu" type="submit">Submit Request</button>
+         <!-- <button class="btn close-btn" onclick="closeNoteDialog()">X</button> -->
+    </form>
+
+    <script>
+        function validateForm(event) {
+            event.preventDefault();
+            let isValid = true;
+
+            // Reset error messages
+
+
+            if (isValid) {
+                alert('Form submitted successfully!');
+                // Here, you can add code to send the form data to a server
+                document.getElementById('websiteRequestForm').reset();
+            }
+
+            return isValid;
+        }
+    </script>
+            </div>
+
+        </dialog>
+</section>
+
+<section class="service" id="services">
+    <h1 class="heading">Our <span>Serivices</span></h1>
+    <div class="service-grid">
+        <div class="service-box">
+            <i class='bx bxs-palette service-icon'></i>
+            <h2>Web Design</h2>
+            <p>Creating visually stunning and user-friendly website designs that captivate your audience and enhance user experience.</p>
+        </div>
+        <div class="service-box">
+            <i class='bx bx-code-alt'></i>
+            <h2>Web Development</h2>
+            <p>Building robust, scalable, and high-performance websites using the latest technologies to meet your business needs.</p>
+        </div>
+        <div class="service-box">
+            <i class='bx bxs-mobile service-icon'></i>
+            <h2>Responsive Design</h2>
+            <p>Ensuring your website looks and functions perfectly on all devices, providing a seamless experience for users on desktops, tablets, and smartphones.</p>
+        </div>
+        <div class="service-box">
+            <i class='bx bxs-bar-chart-alt-2 service-icon'></i>
+            <h2>SEO Optimization</h2>
+            <p>Improving your website's visibility on search engines through effective SEO strategies, driving more organic traffic to your site.</p>
+        </div>
+        <div class="service-box">
+            <i class='bx bxs-shopping-bag service-icon'></i>
+            <h2>E-commerce Solutions</h2>
+            <p>Developing secure and user-friendly e-commerce platforms that facilitate smooth online transactions and enhance customer satisfaction.</p>
+        </div>
+        <div class="service-box">
+            <i class='bx bx-wrench'></i>
+            <h2>Maintenance & Support</h2>
+            <p>Providing ongoing maintenance and support services to ensure your website remains up-to-date, secure, and fully functional.</p>
+        </div>
+    </div>
+</section>
+
+  <section class="portfolio" id="portfolio">
+        <h2 class="heading">Latest<span>Projects</span></h2>
+        <div class="portfolio-container">
+            <div class="portfolio-box">
+                <div class="portfolio-detail active"> 
+                    <p class="numb">01</p>
+                    <h3>Frontend Project</h3>
+                    <p>Implemented a responsive navigation bar using Flexbox and media queries, ensuring seamless user experience across desktop and mobile devices.</p>
+                <div class="tech">
+                    <p>HTML5, CSS3, JavaScript</p>
+                </div>
+                <div class="live-github">
+                    <a href="#"><i class='bx bx-arrow-back'></i><span>Live Project</span></a>
+                    <a href="#"><i class='bx bxl-github'></i><span>GitHub</span></a>
+                </div>
+                </div>
+                     <div class="portfolio-detail">
+                    <p class="numb">02</p>
+                    
+                     <h3>Full stack project</h3>
+                    <p>Developed a full-stack e-commerce web application using the MERN stack (MongoDB, Express.js, React.js, Node.js) to create a task management system with user authentication and CRUD functionality.</p>
+                <div class="tech">
+                    <p>MongoDB, Express.js, React.js, Node.js</p>
+                </div>
+    
+                <div class="live-github">
+                    <a href="#"><i class='bx bx-arrow-back'></i><span>Live Project</span></a>
+                    <a href="#"><i class='bx bxl-github'></i><span>GitHub</span></a>
+                </div>
+                </div>
+                     <div class="portfolio-detail">
+                    <p class="numb">03</p>
+                        <h3>Frontend Project</h3>
+                    <p>Developed a responsive React.js travel website using Tailwind CSS and Flexbox, with media query logic for adaptive rendering across devices </p>
+                <div class="tech">
+                    <p>React.js, Tailwind CSS </p>
+                </div>
+                   <div class="live-github">
+                    <a href="#"><i class='bx bx-arrow-back'></i><span>Live Project</span></a>
+                    <a href="#"><i class='bx bxl-github'></i><span>GitHub</span></a>
+                </div>
+                </div>
+                     <div class="portfolio-detail">
+                    <p class="numb">04</p>
+                                            <h3>Frontend Project</h3>
+                    <p>Built a responsive fashion e-commerce site using React.js and Tailwind CSS with dynamic products, cart, and mobile-friendly navigation. </p>
+                <div class="tech">
+                    <p>React.js, Tailwind CSS </p>
+                </div>
+                   <div class="live-github">
+                    <a href="#"><i class='bx bx-arrow-back'></i><span>Live Project</span></a>
+                    <a href="#"><i class='bx bxl-github'></i><span>GitHub</span></a>
+                </div>
+                     </div>
+                        <div class="portfolio-detail">
+                    <p class="numb">05</p>
+                            <h3>Full Stack Project</h3>
+                            <p>Built a full-stack resturant website using MongoDB, Express.js, AngularJS, and Node.js (MEAN stack) with dynamic product management, user authentication, and responsive UI.</p>
+                      <div class="tech">
+                    <p>MongoDB, Express.js, AngularJS, Node.js</p>
+                      </div>
+                            <div class="live-github">
+                    <a href="#"><i class='bx bx-arrow-back'></i><span>Live Project</span></a>
+                    <a href="#"><i class='bx bxl-github'></i><span>GitHub</span></a>
+                </div>
+             </div>
+                        <div class="portfolio-detail">
+                    <p class="numb">06</p>
+<h3>Full Stack Project</h3>
+<p>Developed a full e-commerce website using HTML, CSS, and JavaScript for the frontend, with PHP and MySQL powering dynamic content, user authentication, and secure data management.</p>
+                <div class="tech">
+                    <p>HTML, CSS, JavaScript, PHP, MySQL</p>
+                </div>
+                   <div class="live-github">
+                    <a href="#"><i class='bx bx-arrow-back'></i><span>Live Project</span></a>
+                    <a href="#"><i class='bx bxl-github'></i><span>GitHub</span></a>
+                </div>   
+</div>
+    <div class="navigation">
+                    <button class="prev"><i class="bx bx-chevron-left"></i></button>
+                    <button class="next"><i class="bx bx-chevron-right"></i></button>
+                 </div>
+            </div>
+            <div class="portfolio-box">
+                <!-- img -->
+                 <div class="portfolio-carousel">
+                    <div class="img-slide">
+                        <div class="img-item">
+                            <img src="a1.png" alt="">
+                        </div>
+                         <div class="img-item">
+                            <img src="a2.png" alt="">
+                        </div>
+                         <div class="img-item">
+                            <img src="a3.png" alt="">
+                        </div>
+                         <div class="img-item">
+                            <img src="a4.png" alt="">
+                        </div>
+                         <div class="img-item">
+                            <img src="WhatsApp Image 2025-09-07 at 7.25.31 PM.jpeg" alt="">
+                        </div>
+                         <div class="img-item">
+                            <img src="WhatsApp Image 2025-09-07 at 7.28.14 PM.jpeg" alt="">
+                        </div>
+                    </div>
+                 </div>
+
+             
+            </div>
+        </div>
+    </section>
+
+
+
+
+<section class="faq" id="faq">
+<h3 class="heading">FAQ</h3>
+<div class="row">
+<div class="image"> 
+    <img src="Copilot_20251003_194411-removebg-preview.png" alt="">
+</div>
+
+<div class="accordion-container">
+
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>+</span> <h3>What services do you offer?</h3>
+        </div>
+        <div class="accordion-body ">
+           <p> We specialize in custom website design, responsive web development, e-commerce solutions, UI/UX design, website maintenance, and performance optimization.</p>
+        </div>
+    </div>
+
+       <div class="accordion">
+        <div class="accordion-header">
+            <span>+</span>
+            <h3>Do you redesign existing websites?</h3>
+        </div>
+        <div class="accordion-body">
+         <p> Yes! Whether it’s a full overhaul or a visual refresh, we can modernize your site to improve aesthetics, functionality, and user experience.</p>
+        </div>
+    </div>
+
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>+</span>
+            <h3>How long does a typical project take?</h3>
+        </div>
+        <div class="accordion-body">
+         <p> Project timelines vary based on complexity. A basic site may take 2–3 weeks, while larger projects can span 6–8 weeks. We’ll provide a clear timeline after our initial consultation.</p>
+        </div>
+    </div>
+
+
+     <div class="accordion">
+        <div class="accordion-header">
+            <span>+</span>
+            <h3>Will my website be mobile-friendly?</h3>
+        </div>
+        <div class="accordion-body">
+         <p> Absolutely. Every site we build is fully responsive and optimized for mobile, tablet, and desktop devices.</p>
+        </div>
+    </div>
+
+    <div class="accordion">
+        <div class="accordion-header">
+            <span>+</span>
+            <h3>Can I update my website myself after it's built?</h3>
+        </div>
+        <div class="accordion-body">
+         <p> Yes. We offer CMS-based solutions that allow you to manage content easily. We also provide training if needed.</p>
+        </div>
+    </div>
+
+        <div class="accordion">
+        <div class="accordion-header">
+            <span>+</span>
+            <h3>How much does a website cost?</h3>
+        </div>
+        <div class="accordion-body">
+         <p> Pricing depends on your project scope. We offer flexible packages starting from ₦150,000 for basic websites. Custom quotes are provided after a discovery call.</p>
+        </div>
+    </div>
+
+       <div class="accordion">
+        <div class="accordion-header">
+            <span>+</span>
+            <h3>Do you provide ongoing support?</h3>
+        </div>
+        <div class="accordion-body">
+         <p> Yes. We offer monthly maintenance plans that include updates, backups, security checks, and minor edits</p>
+        </div>
+    </div>
+
+    
+       <div class="accordion">
+        <div class="accordion-header">
+            <span>+</span>
+            <h3>How do I start a project with you?</h3>
+        </div>
+        <div class="accordion-body">
+         <p> Just reach out via our contact form or email. We’ll schedule a free consultation to understand your goals and recommend the best approach.</p>
+        </div>
+    </div>
+
+      <div class="accordion">
+        <div class="accordion-header">
+            <span>+</span>
+            <h3>What do I need to provide before we begin?</h3>
+        </div>
+        <div class="accordion-body">
+         <p> We’ll need your brand assets (logo, colors, fonts), content (text, images), and any inspiration or reference sites you love.</p>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<section id="pricing" class="pricing">
+    <div class="pricing-con">
+            <h2 class="heading">Flexible Pricing Plans</h2>
+            <div class="pricing-grid"> 
+                <div class="price-card">
+                    <div class="price-header">
+                        <h3>Starter</h3>
+                        <div class="price">₦50,000 </div>
+                        <p>One-time fee</p>
+                    </div>
+                    <ul class="price-features">
+                        <li>Basic 5-page website</li>
+                        <li>Responsive design</li>
+                        <li>Contact form</li>
+                        <li>Basic SEO setup</li>
+                    </ul>
+                    <button class="price-button" onclick="openNoteDialog()">Choose Starter</button>
+                </div>
+                <div class="price-card featured">
+                    <div class="price-header">
+                        <h3>Professional</h3>
+                        <div class="price">₦350,000 </div>
+                        <p>One-time fee</p>
+                    </div>
+                    <ul class="price-features">
+                        <li>Up to 15 pages</li>
+                        <li>Custom design & animations</li>
+                        <li>Backend integration</li>
+                        <li>Advanced SEO</li>
+                        <li>1 month support</li>
+                    </ul>
+                    <button class="price-button" onclick="openNoteDialog()">Choose Professional</button>
+                </div>
+                <div class="price-card">
+                    <div class="price-header">
+                        <h3>Enterprise</h3>
+                        <div class="price">₦550,000+ </div>
+                        <p>Custom quote</p>
+                    </div>
+                    <ul class="price-features">
+                        <li>Unlimited pages</li>
+                        <li>Full e-commerce</li>
+                        <li>API integrations</li>
+                        <li>Ongoing maintenance</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                    <button class="price-button" onclick="openNoteDialog()">Choose Enterprise</button>
+                </div>
+                </div>
+            </div>
+        
+    </section>
+    <marquee behavior="smooth" direction="left" >*From branding to web development we help you stand out online*  *From branding to web development we help you stand out online* *From branding to web development we help you stand out online*  *From branding to web development we help you stand out online*</marquee>
+<section class="testimonials" id="testimonials">
+    <h2 class="heading">What Our Clients Say</h2>
+    <div class="carousel-container">
+      <div class="carousel" id="carousel">
+        <div class="testimonial-slide">
+          <div class="testimonial-content">
+            "Working with this team was a game-changer for our startup. Their expertise in modern web technologies delivered a seamless user experience that boosted our conversions by 40%!"
+          </div>
+          <div class="testimonial-author">Sarah Johnson, CEO of TechNova</div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-content">
+            "Exceptional attention to detail and innovative solutions. Our e-commerce site now handles high traffic effortlessly, thanks to their scalable architecture."
+          </div>
+          <div class="testimonial-author">Mike Chen, Founder of ShopSphere</div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-content">
+            "From concept to launch, the process was smooth and collaborative. Their passion for clean code shines through in every project."
+          </div>
+          <div class="testimonial-author">Emily Rodriguez, Marketing Director at Brandify</div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-content">
+            "Reliable, creative, and always ahead of the curve with the latest trends. Highly recommend for any web development needs!"
+          </div>
+          <div class="testimonial-author">David Lee, CTO of InnovateLabs</div>
+        </div>
+      </div>
+      <button class="carousel-nav prev" onclick="changeSlide(-1)">‹</button>
+      <button class="carousel-nav next" onclick="changeSlide(1)">›</button>
+    </div>
+    <div class="carousel-dots" id="dots"></div>
+  </section>
+
+  <section id="proven-process" class="proven-process">
+        <h1 class="sub-heading">Our <span>Proven</span> Process</h1>
+        <p>We follow a structured, transparent process to ensure your project is a success from start to finish.</p>
+        <h3 class="subtitle"><i class='bx bx-question-mark bx-tada' style='color:#F59E0B'></i> How We Work</h3>
+        <div class="proven-process-grid">
+            <div class="proven-process-card">
+<div class="num">
+  <h3>1</h3>
+</div>
+<h1>Discovery</h1>
+<p class="desc">Our process begins by attentively listening to your ideas and thoroughly understanding your ultimate goals. This allows us to work together to define a detailed project scope, ensuring a solid foundation for a successful partnership.</p>
+            </div>
+
+                     <div class="proven-process-card">
+<div class="num">
+  <h3>2</h3>
+</div>
+<h1>Design</h1>
+<p class="desc">We craft the user experience, using wireframes to map the structure and mockups to perfect the visual design and overall feel.</p>
+            </div>
+
+                     <div class="proven-process-card">
+<div class="num">
+  <h3>3</h3>
+</div>
+<h1>Develop</h1>
+<p class="desc">Our expert development team then translates the approved designs into a fully functional product. They write clean, efficient, and scalable code, ensuring a high-performance, secure, and maintainable final result for your project</p>
+            </div>
+
+                     <div class="proven-process-card">
+<div class="num">
+  <h3>4</h3>
+</div>
+<h1>Launch</h1>
+<p class="desc">For the final launch, our team manages the entire deployment process, pushing your website live and performing meticulous final checks to guarantee a smooth and successful public release.</p>
+            </div>
+        </div>
+    </section>
+ 
+<section id="contact" class="contact">
+    <h3 class="heading">Contact <span>Us</span></h3>
+    <div class="contact-container">
+             <div class="contact-box">
+             
+            <h2>Let's Work Together</h2>
+            <p class="desc">Want to launch a new project? Let’s connect and turn your ideas into reality with creativity, precision, and passion—bringing your vision to life.</p>
+       <div class="contact-detail">
+        <i class='bx bxs-phone'></i>
+        <div class="detail">
+            <p>Phone</p>
+            <p>(+234) 708 3403 674</p>
+        </div>
+       </div>
+        <div class="contact-detail">
+            <i class='bx bxs-envelope'></i>
+        <div class="detail">
+            <p>Email</p>
+            <p>Dahlare11@gmail.com</p>
+        </div>
+        </div>
+            <div class="contact-detail">
+               <i class='bx bxs-map'></i>
+                <div class="detail">
+            <p>Location</p>
+            <p>Akinyemi Street, Oluyole, Ibadan 200273, Oyo</p>
+        </div>
+        </div>
+        </div>
+     
+
+        <div class="contact-box">
+            <div class="container">
+                <h2 class="heading">Send <span>Message</span></h2>
+    <form id="contact-form">
+    <div class="field-box">
+        <div class="input-box">
+            <input type="text" id="fullname" placeholder="Fullname">
+            <span class="error-msg"></span>
+        </div>
+        <div class="input-box">
+            <input type="email" id="email" class="email" placeholder="Your Email">
+            <span class="error-msg"></span>
+        </div>
+        <div class="input-box">
+    <input type="tel" id="phone" class="phone" placeholder="Phone Number">
+    <span class="error-msg"></span>
+</div>
+        <div class="input-box">
+            <input type="text" id="subject" placeholder="Email Subject">
+            <span class="error-msg"></span>
+        </div>
+    </div>
+    <div class="input-box">
+        <textarea id="message" cols="70" rows="10" placeholder="Write your message here..."></textarea>
+        <span class="error-msg"></span>
+    </div>
+
+    <button class="btn send" type="submit" id="Message-btn">SEND MESSAGE</button>
+</form>
+            </div>
+        </div>
+        </div>
+       
+
+   
+</section>
+
+<div class="go-to-top">
+ <i class='bx bxs-up-arrow-circle' id="top" onclick="scrollToTop()"></i>
+</div>
+
+
+  
+<footer>
+
+<div class="quick-links">
+
+    <div class="links-container">
+        <div class="link-box">
+            <h1>Dahlare <span>Studio</span></h1>
+            <p>We design and build beautiful, fast, and secure websites that drive growth for your business. From elegant portfolios to robust e-commerce platforms.
+
+</p>
+             <div class="icon-links">
+            <a href="https://www.facebook.com/profile.php?id=61579904672150&mibextid=rS40aB7S9Ucbxw6v"><i class='bx bxl-facebook'></i></a>
+            <a href="https://x.com/DahlareStudio?t=G3cWQkHH57BQDJ4aCW6iQA&s=09"><i class='bx bxl-twitter'></i></a>
+            <a href="https://www.instagram.com/dahlarestudio?igsh=NHlzbDFhMTRxOWZx"><i class='bx bxl-instagram'></i></a>
+            <a href="https://www.linkedin.com/in/fagbayi-taiwo-4aa5a0384?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class='bx bxl-linkedin'></i></a>
+         
+          </div>
+        </div>
+       
+        <div class="link-box">
+            <h2>QUICK LINKS</h2>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="link-box">
+            <h2>SUPPORT</h2>
+            <ul>
+                <li><a href="terms.html#tos">Terms of Service</a></li>
+                <li><a href="terms.html#privacy">Privacy Policy</a></li>
+                <li><a href="terms.html#cookie">Cookie Policy</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+
+        </div>
+        <div class="link-box">
+            <h2>COMPANY</h2>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+        </div>
+    </div>
+    </div>
+
+    <div class="newsletter">
+        <div class="newsletter-text">
+    <h3 class="">Subscribe to our <span>Newsletter</span></h3>
+    <p>Join our newsletter to Stay updated with the latest news and special offers!</p>
+    </div>
+<form class="newsletter-form" id="newsletterForm">
+        <h3>Subscribe to our Newsletter</h3>
+        <div class="newsletter-input">
+            <input type="email" id="emailInput" placeholder="Enter your email" required>
+            <button type="submit" id="subscribeBtn">Subscribe</button>
+        </div>
+        <span id="errorMessage" class="error-message"></span>
+    </form>
+
+    <div class="popup-overlay" id="successPopup">
+        <div class="popup-content">
+            <span class="close-btn" id="closePopupBtn">&times;</span>
+            <h2>Success!<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgba(255, 255, 255, 1);transform: ;msFilter:;"><path d="M20 8h-5.612l1.123-3.367c.202-.608.1-1.282-.275-1.802S14.253 2 13.612 2H12c-.297 0-.578.132-.769.36L6.531 8H4c-1.103 0-2 .897-2 2v9c0 1.103.897 2 2 2h13.307a2.01 2.01 0 0 0 1.873-1.298l2.757-7.351A1 1 0 0 0 22 12v-2c0-1.103-.897-2-2-2zM4 10h2v9H4v-9zm16 1.819L17.307 19H8V9.362L12.468 4h1.146l-1.562 4.683A.998.998 0 0 0 13 10h7v1.819z"></path></svg></h2>
+            <p>Thank you for subscribing to our newsletter.</p>
+        </div>
+    </div>
+    </div>
+    <div class="copy-right">
+    <p>&copy; 2025 Dahlare Studio. All rights reserved.</p>
+    
+    </div>
+
+</footer>
+ <script src="script.js"></script>
+</body>
+</html>
+
+
+
